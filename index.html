@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deseo Lounge</title>
+<style>
+  :root{
+    --gold:#d4af37;
+    --bg:#0d0d12;
+    --bg2:#16161e;
+    --card:#1c1c26;
+    --text:#f1f1f1;
+    --muted:#a0a0ab;
+    --purple:#7b3fe4;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Segoe UI', Helvetica, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    scroll-behavior:smooth;
+  }
+  a{color:var(--gold); text-decoration:none;}
+
+  /* HEADER */
+  header{
+    position:fixed; top:0; left:0; right:0;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 24px;
+    background:rgba(13,13,18,0.85);
+    backdrop-filter:blur(8px);
+    z-index:100;
+    border-bottom:1px solid rgba(212,175,55,0.15);
+  }
+  .logo{font-size:1.4rem; font-weight:700; letter-spacing:3px; color:var(--gold);}
+  nav a{margin-left:18px; color:var(--text); font-size:.95rem; transition:.3s;}
+  nav a:hover{color:var(--gold);}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center;
+    background:linear-gradient(rgba(10,10,15,.65),rgba(10,10,15,.85)),
+      url('https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    padding:100px 20px 40px;
+    animation:fadeIn 1.5s ease;
+  }
+  .hero h1{
+    font-size:3.2rem; letter-spacing:6px; color:var(--gold);
+    text-shadow:0 0 25px rgba(212,175,55,.4);
+    animation:slideUp 1s ease;
+  }
+  .hero p{margin-top:14px; color:var(--muted); font-size:1.1rem; max-width:520px; animation:slideUp 1.3s ease;}
+  .hero .badges{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
+  .badge{
+    background:rgba(212,175,55,.12); border:1px solid var(--gold);
+    color:var(--gold); padding:6px 14px; border-radius:30px; font-size:.8rem;
+  }
+  .cta{
+    margin-top:32px; display:inline-block;
+    background:var(--gold); color:#15151c; padding:14px 36px;
+    border-radius:40px; font-weight:700; letter-spacing:1px;
+    transition:.3s; box-shadow:0 0 25px rgba(212,175,55,.3);
+  }
+  .cta:hover{transform:translateY(-3px); box-shadow:0 6px 30px rgba(212,175,55,.5);}
+
+  @keyframes fadeIn{from{opacity:0} to{opacity:1}}
+  @keyframes slideUp{from{opacity:0; transform:translateY(30px)} to{opacity:1; transform:translateY(0)}}
+
+  /* SECTIONS */
+  section{padding:80px 24px; max-width:1100px; margin:0 auto;}
+  .section-title{
+    text-align:center; font-size:2.2rem; color:var(--gold);
+    letter-spacing:2px; margin-bottom:10px;
+  }
+  .section-sub{text-align:center; color:var(--muted); margin-bottom:40px;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;}
+  .about-grid img{width:100%; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.5);}
+  .about-text p{color:var(--muted); margin-bottom:16px;}
+  .lgbt{display:inline-block; margin-top:10px; padding:8px 16px; border-radius:30px; background:rgba(123,63,228,.15); border:1px solid var(--purple); color:#caa6ff; font-size:.9rem;}
+
+  /* MENU */
+  .menu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px;}
+  .menu-card{
+    background:var(--card); border-radius:14px; overflow:hidden;
+    transition:.35s; border:1px solid rgba(255,255,255,.05);
+  }
+  .menu-card:hover{transform:translateY(-6px); box-shadow:0 12px 30px rgba(212,175,55,.15); border-color:var(--gold);}
+  .menu-card img{width:100%; height:160px; object-fit:cover;}
+  .menu-card .info{padding:16px;}
+  .menu-card .info h3{color:var(--gold); font-size:1.05rem;}
+  .menu-card .info p{color:var(--muted); font-size:.85rem; margin-top:6px;}
+  .menu-card .price{margin-top:10px; font-weight:700; color:#fff;}
+
+  /* RESERVAS */
+  .reserve-wrap{
+    background:var(--card); border-radius:20px; padding:40px;
+    border:1px solid rgba(212,175,55,.15);
+    box-shadow:0 10px 50px rgba(0,0,0,.4);
+  }
+  form{display:grid; gap:18px; grid-template-columns:1fr 1fr;}
+  form .full{grid-column:1/-1;}
+  label{font-size:.85rem; color:var(--muted); display:block; margin-bottom:6px;}
+  input, select, textarea{
+    width:100%; padding:13px 14px; border-radius:10px;
+    background:#111118; border:1px solid rgba(255,255,255,.1);
+    color:var(--text); font-size:.95rem; transition:.25s;
+  }
+  input:focus, select:focus, textarea:focus{
+    outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,.15);
+  }
+  input.invalid, select.invalid, textarea.invalid{border-color:#e3554a; box-shadow:0 0 0 3px rgba(227,85,74,.15);}
+  textarea{resize:vertical; min-height:90px;}
+  .submit-btn{
+    grid-column:1/-1; background:linear-gradient(135deg,var(--gold),#f3d27a);
+    color:#15151c; font-weight:700; padding:16px; border:none; border-radius:12px;
+    cursor:pointer; font-size:1rem; letter-spacing:1px; transition:.3s;
+  }
+  .submit-btn:hover{transform:translateY(-2px); box-shadow:0 8px 25px rgba(212,175,55,.4);}
+  .submit-btn:disabled{opacity:.6; cursor:not-allowed; transform:none;}
+
+  @media(max-width:700px){
+    form{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:2.2rem;}
+  }
+
+  /* MENSAJE EXITO */
+  .success-msg{
+    grid-column:1/-1; background:rgba(76,201,140,.12); border:1px solid #4cc98c;
+    color:#4cc98c; padding:16px; border-radius:12px; text-align:center;
+    font-weight:600; display:none; animation:popIn .5s ease;
+  }
+  .success-msg.show{display:block;}
+  @keyframes popIn{from{opacity:0; transform:scale(.9)} to{opacity:1; transform:scale(1)}}
+
+  /* INFO / CONTACTO */
+  .info-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; text-align:center;}
+  .info-card{background:var(--card); padding:28px 18px; border-radius:14px; border:1px solid rgba(255,255,255,.05);}
+  .info-card h3{color:var(--gold); margin-bottom:8px;}
+  .info-card p{color:var(--muted); font-size:.9rem;}
+
+  footer{
+    text-align:center; padding:30px; color:var(--muted); font-size:.85rem;
+    border-top:1px solid rgba(255,255,255,.05);
+  }
+  footer a{color:var(--gold); cursor:pointer;}
+
+  /* ADMIN */
+  #adminBtn{
+    position:fixed; bottom:18px; right:18px; z-index:200;
+    background:var(--card); border:1px solid var(--gold); color:var(--gold);
+    width:46px; height:46px; border-radius:50%; font-size:1.2rem;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    opacity:.35; transition:.3s;
+  }
+  #adminBtn:hover{opacity:1;}
+
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,.7); backdrop-filter:blur(4px);
+    display:none; align-items:center; justify-content:center; z-index:1000; padding:20px;
+  }
+  .modal-overlay.show{display:flex; animation:fadeIn .3s ease;}
+  .modal{
+    background:var(--card); border-radius:18px; padding:30px; max-width:520px; width:100%;
+    border:1px solid rgba(212,175,55,.2); max-height:90vh; overflow-y:auto;
+    animation:slideUp .35s ease;
+  }
+  .modal h2{color:var(--gold); margin-bottom:18px;}
+  .modal label{margin-top:12px;}
+  .modal .close-x{position:absolute; top:14px; right:18px; cursor:pointer; color:var(--muted); font-size:1.3rem;}
+  .modal{position:relative;}
+
+  .tab-bar{display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap;}
+  .tab-btn{
+    background:#111118; border:1px solid rgba(255,255,255,.1); color:var(--muted);
+    padding:8px 14px; border-radius:8px; cursor:pointer; font-size:.85rem; transition:.2s;
+  }
+  .tab-btn.active{background:var(--gold); color:#15151c; border-color:var(--gold);}
+  .tab-content{display:none;}
+  .tab-content.active{display:block; animation:fadeIn .3s ease;}
+
+  .res-item{
+    background:#111118; border-radius:10px; padding:12px 14px; margin-bottom:10px;
+    border-left:4px solid var(--gold); font-size:.88rem;
+  }
+  .res-item.confirmed{border-left-color:#4cc98c;}
+  .res-item .res-actions{margin-top:8px; display:flex; gap:8px;}
+  .res-item button{
+    font-size:.78rem; padding:6px 10px; border-radius:6px; border:none; cursor:pointer;
+  }
+  .btn-confirm{background:#4cc98c; color:#0d0d12;}
+  .btn-delete{background:#e3554a; color:#fff;}
+  .btn-wa{background:#25D366; color:#0d0d12;}
+
+  .admin-save{
+    width:100%; margin-top:18px; background:var(--gold); color:#15151c; border:none;
+    padding:13px; border-radius:10px; font-weight:700; cursor:pointer;
+  }
+  .small-note{font-size:.78rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">DESEO</div>
+  <nav>
+    <a href="#about">Nosotros</a>
+    <a href="#menu">Carta</a>
+    <a href="#reservas">Reservas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>DESEO LOUNGE</h1>
+  <p id="heroSub">"The Place You Desire" — Coctelería de autor en el corazón de la Milla de Oro, Las Américas.</p>
+  <div class="badges">
+    <span class="badge">⭐ 4.9 (3807 opiniones)</span>
+    <span class="badge">🏳️‍🌈 LGBTQ+ Friendly</span>
+    <span class="badge" id="heroHorario">Abierto · Cierra a las 2:00 a.m.</span>
+  </div>
+  <a href="#reservas" class="cta">Reservar Mesa</a>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">Sobre Nosotros</h2>
+  <p class="section-sub">Un lugar pensado para ti</p>
+  <div class="about-grid">
+    <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=1200&auto=format&fit=crop" alt="Deseo Lounge ambiente">
+    <div class="about-text" id="aboutText">
+      <p>DESEO — <em>The Place You Desire</em>. Ubicado en el corazón de la Milla de Oro, somos el lugar ideal para tomar algo, disfrutar de un buen cóctel o salir de la rutina con los mejores precios, DJ todos los días y ambiente único.</p>
+      <p>Transmitimos los partidos más importantes y ofrecemos un servicio rápido y cercano.</p>
+      <span class="lgbt">🏳️‍🌈 Amigable con la comunidad LGBTQ+</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <h2 class="section-title">Nuestra Carta</h2>
+  <p class="section-sub">Cócteles de autor y mucho más</p>
+  <div class="menu-grid" id="menuGrid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1546171753-97d7676e4602?q=80&w=600&auto=format&fit=crop" alt="Piña Colada">
+      <div class="info">
+        <h3>Piña Colada</h3>
+        <p>Ron, piña y coco. Refrescante y cremoso.</p>
+        <div class="price">8 €</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?q=80&w=600&auto=format&fit=crop" alt="Mojito">
+      <div class="info">
+        <h3>Mojito</h3>
+        <p>Ron blanco, menta fresca, lima y soda.</p>
+        <div class="price">7 €</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?q=80&w=600&auto=format&fit=crop" alt="Vino Tinto">
+      <div class="info">
+        <h3>Vino Tinto Reserva</h3>
+        <p>Selección de la casa, copa.</p>
+        <div class="price">6 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVAS -->
+<section id="reservas">
+  <h2 class="section-title">Reserva tu Mesa</h2>
+  <p class="section-sub">Rellena el formulario y te confirmaremos lo antes posible</p>
+  <div class="reserve-wrap">
+    <form id="reserveForm" novalidate>
+      <div>
+        <label for="nombre">Nombre completo *</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+      </div>
+      <div>
+        <label for="telefono">Teléfono *</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000">
+      </div>
+      <div>
+        <label for="personas">Número de personas *</label>
+        <input type="number" id="personas" name="personas" min="1" max="50" placeholder="2">
+      </div>
+      <div>
+        <label for="fecha">Fecha *</label>
+        <input type="date" id="fecha" name="fecha">
+      </div>
+      <div>
+        <label for="hora">Hora *</label>
+        <input type="time" id="hora" name="hora">
+      </div>
+      <div class="full">
+        <label for="mensaje">Mensaje (opcional)</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Petición especial, celebración, alergias..."></textarea>
+      </div>
+      <div class="success-msg" id="successMsg">✅ ¡Reserva enviada correctamente! Te contactaremos pronto para confirmarla.</div>
+      <button type="submit" class="submit-btn" id="submitBtn">Enviar Reserva</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <h2 class="section-title">Visítanos</h2>
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>📍 Dirección</h3>
+      <p id="infoDireccion">Av. las Américas, 7, C.C. Americas Plaza, Planta 1, local 26, 38660 Arona, Santa Cruz de Tenerife</p>
+    </div>
+    <div class="info-card">
+      <h3>📞 Teléfono / WhatsApp</h3>
+      <p id="infoTelefono">+34 610 38 77 01</p>
+    </div>
+    <div class="info-card">
+      <h3>🕑 Horario</h3>
+      <p id="infoHorario">Todos los días · 10:00 - 02:00</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Deseo Lounge — The Place You Desire. Todos los derechos reservados.</p>
+  <p><a id="footerAdmin">Acceso administrador</a></p>
+</footer>
+
+<!-- BOTON ADMIN FLOTANTE -->
+<div id="adminBtn" title="Administrador">🔒</div>
+
+<!-- MODAL LOGIN -->
+<div class="modal-overlay" id="loginOverlay">
+  <div class="modal">
+    <span class="close-x" onclick="closeModal('loginOverlay')">✕</span>
+    <h2>Acceso Administrador</h2>
+    <label for="adminPass">Contraseña</label>
+    <input type="password" id="adminPass" placeholder="Introduce la contraseña">
+    <p class="small-note" id="loginError" style="color:#e3554a; display:none;">Contraseña incorrecta</p>
+    <button class="admin-save" onclick="checkLogin()">Entrar</button>
+    <p class="small-note">Contraseña por defecto: <strong>deseo2026</strong> (cámbiala dentro del panel)</p>
+  </div>
+</div>
+
+<!-- MODAL ADMIN -->
+<div class="modal-overlay" id="adminOverlay">
+  <div class="modal" style="max-width:700px;">
+    <span class="close-x" onclick="closeModal('adminOverlay')">✕</span>
+    <h2>Panel de Administrador</h2>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('reservasTab')">Reservas</button>
+      <button class="tab-btn" onclick="showTab('contenidoTab')">Contenido</button>
+      <button class="tab-btn" onclick="showTab('configTab')">Configuración</button>
+    </div>
+
+    <!-- TAB RESERVAS -->
+    <div class="tab-content active" id="reservasTab">
+      <p class="small-note">Las reservas también te llegan automáticamente por email/WhatsApp. Aquí puedes ver un registro local y confirmarlas manualmente.</p>
+      <div id="reservasList"></div>
+      <button class="admin-save" style="background:#e3554a;" onclick="clearReservas()">Borrar todas las reservas (local)</button>
+    </div>
+
+    <!-- TAB CONTENIDO -->
+    <div class="tab-content" id="contenidoTab">
+      <label>Subtítulo del Hero</label>
+      <textarea id="edHeroSub"></textarea>
+
+      <label>Texto "Sobre Nosotros"</label>
+      <textarea id="edAbout" style="min-height:120px;"></textarea>
+
+      <label>Dirección</label>
+      <input type="text" id="edDireccion">
+
+      <label>Horario (mostrado en contacto)</label>
+      <input type="text" id="edHorario">
+
+      <label>Horario (badge del hero)</label>
+      <input type="text" id="edHeroHorario">
+
+      <button class="admin-save" onclick="saveContenido()">Guardar Contenido</button>
+    </div>
+
+    <!-- TAB CONFIG -->
+    <div class="tab-content" id="configTab">
+      <label>Número de WhatsApp del restaurante (formato internacional sin + ni espacios, ej: 34610387701)</label>
+      <input type="text" id="edWhatsapp">
+
+      <label>Teléfono mostrado en la web</label>
+      <input type="text" id="edTelefonoWeb">
+
+      <label>Nueva contraseña del administrador</label>
+      <input type="password" id="edPass" placeholder="Deja en blanco para no cambiar">
+
+      <label style="margin-top:18px;">EmailJS — Service ID (opcional)</label>
+      <input type="text" id="edEjsService" placeholder="service_xxxxxxx">
+
+      <label>EmailJS — Template ID (opcional)</label>
+      <input type="text" id="edEjsTemplate" placeholder="template_xxxxxxx">
+
+      <label>EmailJS — Public Key (opcional)</label>
+      <input type="text" id="edEjsPublic" placeholder="public_key_xxxxxxx">
+
+      <p class="small-note">Si rellenas los datos de EmailJS, las reservas también se enviarán automáticamente por email. Si lo dejas vacío, la reserva se enviará por WhatsApp y quedará guardada en este panel.</p>
+
+      <button class="admin-save" onclick="saveConfig()">Guardar Configuración</button>
+    </div>
+  </div>
+</div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+/* ================= ESTADO / DATOS ================= */
+const defaultData = {
+  password: "deseo2026",
+  whatsapp: "34610387701",
+  telefonoWeb: "+34 610 38 77 01",
+  heroSub: "\"The Place You Desire\" — Coctelería de autor en el corazón de la Milla de Oro, Las Américas.",
+  heroHorario: "Abierto · Cierra a las 2:00 a.m.",
+  aboutText: "DESEO — The Place You Desire. Ubicado en el corazón de la Milla de Oro, somos el lugar ideal para tomar algo, disfrutar de un buen cóctel o salir de la rutina con los mejores precios, DJ todos los días y ambiente único.\n\nTransmitimos los partidos más importantes y ofrecemos un servicio rápido y cercano.",
+  direccion: "Av. las Américas, 7, C.C. Americas Plaza, Planta 1, local 26, 38660 Arona, Santa Cruz de Tenerife",
+  horario: "Todos los días · 10:00 - 02:00",
+  emailjs: { service:"", template:"", publicKey:"" },
+  reservas: []
+};
+
+function loadData(){
+  const raw = localStorage.getItem('deseoData');
+  if(!raw) return JSON.parse(JSON.stringify(defaultData));
+  try{
+    const parsed = JSON.parse(raw);
+    return Object.assign(JSON.parse(JSON.stringify(defaultData)), parsed);
+  }catch(e){ return JSON.parse(JSON.stringify(defaultData)); }
+}
+function saveData(){ localStorage.setItem('deseoData', JSON.stringify(data)); }
+
+let data = loadData();
+
+/* ================= RENDER CONTENIDO ================= */
+function renderContent(){
+  document.getElementById('heroSub').textContent = data.heroSub;
+  document.getElementById('heroHorario').textContent = data.heroHorario;
+  document.getElementById('aboutText').querySelector('p, em') ; // noop guard
+  // about text: render paragraphs preserving line breaks
+  const aboutEl = document.getElementById('aboutText');
+  const paragraphs = data.aboutText.split('\n\n').map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+  aboutEl.innerHTML = paragraphs + '<span class="lgbt">🏳️‍🌈 Amigable con la comunidad LGBTQ+</span>';
+  document.getElementById('infoDireccion').textContent = data.direccion;
+  document.getElementById('infoHorario').textContent = data.horario;
+  document.getElementById('infoTelefono').textContent = data.telefonoWeb;
+}
+renderContent();
+
+/* ================= MODALES ================= */
+function openModal(id){ document.getElementById(id).classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+
+document.getElementById('adminBtn').addEventListener('click', ()=> openModal('loginOverlay'));
+document.getElementById('footerAdmin').addEventListener('click', ()=> openModal('loginOverlay'));
+
+function checkLogin(){
+  const val = document.getElementById('adminPass').value;
+  if(val === data.password){
+    document.getElementById('loginError').style.display='none';
+    document.getElementById('adminPass').value='';
+    closeModal('loginOverlay');
+    openAdminPanel();
+  } else {
+    document.getElementById('loginError').style.display='block';
+  }
+}
+document.getElementById('adminPass').addEventListener('keydown', e=>{ if(e.key==='Enter') checkLogin(); });
+
+function openAdminPanel(){
+  // contenido
+  document.getElementById('edHeroSub').value = data.heroSub;
+  document.getElementById('edAbout').value = data.aboutText;
+  document.getElementById('edDireccion').value = data.direccion;
+  document.getElementById('edHorario').value = data.horario;
+  document.getElementById('edHeroHorario').value = data.heroHorario;
+  // config
+  document.getElementById('edWhatsapp').value = data.whatsapp;
+  document.getElementById('edTelefonoWeb').value = data.telefonoWeb;
+  document.getElementById('edEjsService').value = data.emailjs.service;
+  document.getElementById('edEjsTemplate').value = data.emailjs.template;
+  document.getElementById('edEjsPublic').value = data.emailjs.publicKey;
+  document.getElementById('edPass').value = '';
+  renderReservas();
+  openModal('adminOverlay');
+}
+
+function showTab(id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function saveContenido(){
+  data.heroSub = document.getElementById('edHeroSub').value.trim() || data.heroSub;
+  data.aboutText = document.getElementById('edAbout').value.trim() || data.aboutText;
+  data.direccion = document.getElementById('edDireccion').value.trim() || data.direccion;
+  data.horario = document.getElementById('edHorario').value.trim() || data.horario;
+  data.heroHorario = document.getElementById('edHeroHorario').value.trim() || data.heroHorario;
+  saveData();
+  renderContent();
+  alert('Contenido guardado ✅');
+}
+
+function saveConfig(){
+  const wa = document.getElementById('edWhatsapp').value.trim();
+  if(wa) data.whatsapp = wa.replace(/\D/g,'');
+  data.telefonoWeb = document.getElementById('edTelefonoWeb').value.trim() || data.telefonoWeb;
+  data.emailjs.service = document.getElementById('edEjsService').value.trim();
+  data.emailjs.template = document.getElementById('edEjsTemplate').value.trim();
+  data.emailjs.publicKey = document.getElementById('edEjsPublic').value.trim();
+  const newPass = document.getElementById('edPass').value.trim();
+  if(newPass) data.password = newPass;
+  saveData();
+  renderContent();
+  alert('Configuración guardada ✅');
+}
+
+/* ================= RESERVAS ================= */
+function renderReservas(){
+  const list = document.getElementById('reservasList');
+  if(!data.reservas.length){
+    list.innerHTML = '<p class="small-note">No hay reservas guardadas todavía.</p>';
+    return;
+  }
+  list.innerHTML = data.reservas.slice().reverse().map((r,idx)=>{
+    const realIdx = data.reservas.length - 1 - idx;
+    return `<div class="res-item ${r.confirmed?'confirmed':''}">
+      <strong>${r.nombre}</strong> — ${r.personas} personas<br>
+      📅 ${r.fecha} ⏰ ${r.hora}<br>
+      📞 ${r.telefono}<br>
+      ${r.mensaje ? '💬 '+r.mensaje+'<br>' : ''}
+      <span style="color:${r.confirmed?'#4cc98c':'#d4af37'}">${r.confirmed?'✔ Confirmada':'⏳ Pendiente'}</span>
+      <div class="res-actions">
+        ${!r.confirmed ? `<button class="btn-confirm" onclick="confirmReserva(${realIdx})">Confirmar</button>` : ''}
+        <button class="btn-wa" onclick="contactarWA(${realIdx})">WhatsApp</button>
+        <button class="btn-delete" onclick="deleteReserva(${realIdx})">Eliminar</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function confirmReserva(i){ data.reservas[i].confirmed = true; saveData(); renderReservas(); }
+function deleteReserva(i){ data.reservas.splice(i,1); saveData(); renderReservas(); }
+function contactarWA(i){
+  const r = data.reservas[i];
+  const msg = encodeURIComponent(`Hola ${r.nombre}, te confirmamos tu reserva en Deseo Lounge para ${r.personas} personas el ${r.fecha} a las ${r.hora}. ¡Te esperamos!`);
+  window.open(`https://wa.me/${r.telefono.replace(/\D/g,'')}?text=${msg}`, '_blank');
+}
+function clearReservas(){
+  if(confirm('¿Seguro que quieres borrar todas las reservas guardadas localmente?')){
+    data.reservas = [];
+    saveData();
+    renderReservas();
+  }
+}
+
+/* ================= FORMULARIO RESERVA ================= */
+const form = document.getElementById('reserveForm');
+const submitBtn = document.getElementById('submitBtn');
+const successMsg = document.getElementById('successMsg');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  let valid = true;
+  const fields = ['nombre','telefono','personas','fecha','hora'];
+  fields.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el.value.trim()){
+      el.classList.add('invalid');
+      valid = false;
+    } else {
+      el.classList.remove('invalid');
+    }
+  });
+  if(!valid) return;
+
+  const reserva = {
+    nombre: document.getElementById('nombre').value.trim(),
+    telefono: document.getElementById('telefono').value.trim(),
+    personas: document.getElementById('personas').value.trim(),
+    fecha: document.getElementById('fecha').value,
+    hora: document.getElementById('hora').value,
+    mensaje: document.getElementById('mensaje').value.trim(),
+    confirmed: false,
+    creado: new Date().toISOString()
+  };
+
+  // Guardar localmente para el panel admin
+  data.reservas.push(reserva);
+  saveData();
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Enviando...';
+
+  // 1) Abrir WhatsApp INMEDIATAMENTE (en el mismo gesto del usuario,
+  //    para que el navegador no bloquee la ventana) hacia el número
+  //    fijo del restaurante: 610387701
+  const RESTAURANT_WA = '34610387701';
+  const texto = encodeURIComponent(
+    `📌 NUEVA RESERVA - Deseo Lounge\n` +
+    `Nombre: ${reserva.nombre}\n` +
+    `Teléfono: ${reserva.telefono}\n` +
+    `Personas: ${reserva.personas}\n` +
+    `Fecha: ${reserva.fecha}\n` +
+    `Hora: ${reserva.hora}\n` +
+    (reserva.mensaje ? `Mensaje: ${reserva.mensaje}` : 'Sin mensaje')
+  );
+  window.open(`https://wa.me/${RESTAURANT_WA}?text=${texto}`, '_blank');
+
+  // 2) Intentar EmailJS si está configurado (opcional, en paralelo)
+  const ej = data.emailjs;
+  const sendPromises = [];
+  if(ej.service && ej.template && ej.publicKey){
+    sendPromises.push(
+      emailjs.send(ej.service, ej.template, {
+        nombre: reserva.nombre,
+        telefono: reserva.telefono,
+        personas: reserva.personas,
+        fecha: reserva.fecha,
+        hora: reserva.hora,
+        mensaje: reserva.mensaje || 'Sin mensaje'
+      }, ej.publicKey)
+    );
+  }
+
+  Promise.allSettled(sendPromises).then(()=>{
+    finishReservation();
+  });
+});
+
+function finishReservation(){
+  // Mostrar mensaje de éxito y resetear formulario
+  successMsg.classList.add('show');
+  form.reset();
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Enviar Reserva';
+
+  setTimeout(()=> successMsg.classList.remove('show'), 6000);
+}
+</script>
+</body>
+</html>
